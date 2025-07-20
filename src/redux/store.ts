@@ -1,8 +1,11 @@
 import { configureStore } from "@reduxjs/toolkit";
+import counterReducer from "./counter/counter.slice";
 
 // redux store
 export const store = configureStore({
-	reducer: {},
+    reducer: {
+        count: counterReducer,
+    },
 });
 
 // Infer the `RootState`,  `AppDispatch`, and `AppStore` types from the store itself
