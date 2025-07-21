@@ -2,9 +2,10 @@ import Button from "react-bootstrap/Button";
 import Modal from "react-bootstrap/Modal";
 import FloatingLabel from "react-bootstrap/FloatingLabel";
 import Form from "react-bootstrap/Form";
-import { useState } from "react";
-import { useAppDispatch } from "../../redux/hooks";
-import { createNewUser } from "../../redux/user/user.slice";
+import { useEffect, useState } from "react";
+import { useAppDispatch, useAppSelector } from "../../redux/hooks";
+import { createNewUser, resetCreate } from "../../redux/user/user.slice";
+import { toast } from "react-toastify";
 
 const UserCreateModal = (props: any) => {
 	const { isOpenCreateModal, setIsOpenCreateModal } = props;
@@ -12,6 +13,19 @@ const UserCreateModal = (props: any) => {
 	const [email, setEmail] = useState<string>("");
 	const [name, setName] = useState<string>("");
 	const dispatch = useAppDispatch();
+
+	const isCreateSuccess = useAppSelector(
+		(state) => state.user.isCreateSuccess
+	);
+	useEffect(() => {
+		if (isCreateSuccess) {
+			setIsOpenCreateModal(false);
+			setEmail("");
+            setName("");
+            toast("User created successfully!");
+            dispatch(resetCreate());
+		}
+	}, [isCreateSuccess, setIsOpenCreateModal]);
 
 	const handleSubmit = () => {
 		if (!email) {
