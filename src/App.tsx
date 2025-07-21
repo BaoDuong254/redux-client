@@ -3,7 +3,7 @@ import viteLogo from "/vite.svg";
 import "./App.css";
 import { useSelector, useDispatch } from "react-redux";
 import type { RootState } from "./redux/store";
-import { increment } from "./redux/counter/counter.slice";
+import { decrement, increment } from "./redux/counter/counter.slice";
 
 function App() {
 	const count = useSelector((state: RootState) => state.counter);
@@ -27,6 +27,9 @@ function App() {
 				<div>
 					<button onClick={() => dispatch(increment())}>
 						Increase +1
+					</button>
+					<button onClick={() => dispatch(decrement())}>
+						Decrease -1
 					</button>
 				</div>
 			</div>
