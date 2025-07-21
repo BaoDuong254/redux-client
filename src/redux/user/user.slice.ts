@@ -9,6 +9,29 @@ export const fetchListUsers = createAsyncThunk(
 	}
 );
 
+interface IUserPayload {
+	email: string;
+	name: string;
+}
+
+export const createNewUser = createAsyncThunk(
+	"users/createNewUser",
+	async (payload: IUserPayload, thunkAPI) => {
+		const response = await fetch("http://localhost:8000/users", {
+			method: "POST",
+			body: JSON.stringify({
+                name: payload.name,
+                email: payload.email,
+            }),
+            headers: {
+                "Content-Type": "application/json",
+            },
+		});
+        const data = await response.json();
+		return data;
+	}
+);
+
 // Define the initial state using that type
 const initialState = {
 	listUsers: [],
