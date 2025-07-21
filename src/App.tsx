@@ -1,8 +1,8 @@
 import reactLogo from "./assets/react.svg";
 import viteLogo from "/vite.svg";
-import "./App.css";
 import { decrement, increment } from "./redux/counter/counter.slice";
 import { useAppDispatch, useAppSelector } from "./redux/hooks";
+import Button from 'react-bootstrap/Button';
 
 function App() {
     const count = useAppSelector(state => state.counter);
@@ -24,12 +24,12 @@ function App() {
 			<div>
 				<h1>My current count = {count.value}</h1>
 				<div>
-					<button onClick={() => dispatch(increment())}>
+					<Button onClick={() => dispatch(increment())}>
 						Increase +1
-					</button>
-					<button onClick={() => dispatch(decrement())}>
+					</Button>
+					<Button onClick={() => dispatch(decrement())}>
 						Decrease -1
-					</button>
+					</Button>
 				</div>
 			</div>
 		</>
