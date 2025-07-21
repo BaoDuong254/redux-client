@@ -7,7 +7,7 @@ export interface CounterState {
 
 // Define the initial state using that type
 const initialState: CounterState = {
-    value: 0,
+    value: 10,
 };
 
 export const counterSlice = createSlice({

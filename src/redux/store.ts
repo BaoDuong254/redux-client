@@ -4,7 +4,7 @@ import counterReducer from "./counter/counter.slice";
 // redux store
 export const store = configureStore({
     reducer: {
-        count: counterReducer,
+        counter: counterReducer,
     },
 });
 
