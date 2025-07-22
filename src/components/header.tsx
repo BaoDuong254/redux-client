@@ -1,12 +1,19 @@
 import Container from "react-bootstrap/Container";
 import Navbar from "react-bootstrap/Navbar";
 import Form from "react-bootstrap/Form";
-import { useAppSelector } from "../redux/hooks";
-import { useState } from "react";
+import { useAppDispatch, useAppSelector } from "../redux/hooks";
+import { changeMode } from "../redux/app/app.slice";
+import { useEffect } from "react";
 
 function Header() {
 	const users = useAppSelector((state) => state.user.listUsers);
-	const [mode, setMode] = useState("light");
+	const mode = useAppSelector((state) => state.app.mode);
+	const dispatch = useAppDispatch();
+
+	useEffect(() => {
+		const body = document.querySelector("body");
+		if (body) body.setAttribute("data-bs-theme", mode);
+	}, [mode]);
 
 	return (
 		<Navbar className="bg-body-tertiary" data-bs-theme={mode}>
@@ -28,7 +35,9 @@ function Header() {
 						}
 						value={mode}
 						onChange={() =>
-							setMode(mode === "light" ? "dark" : "light")
+							dispatch(
+								changeMode(mode === "light" ? "dark" : "light")
+							)
 						}
 					/>
 				</Navbar.Collapse>
