@@ -9,6 +9,11 @@ import OverlayTrigger from "react-bootstrap/OverlayTrigger";
 import Popover from "react-bootstrap/Popover";
 import { useQuery } from "@tanstack/react-query";
 
+interface IUser {
+    id: number;
+    name: string;
+    email: string;
+}
 function UsersTable() {
 	const [isOpenCreateModal, setIsOpenCreateModal] = useState<boolean>(false);
 
@@ -47,8 +52,8 @@ function UsersTable() {
 		error,
 		data: users,
 	} = useQuery({
-		queryKey: ["repoData"],
-		queryFn: () =>
+		queryKey: ["fetchUsers"],
+		queryFn: (): Promise<IUser[]> =>
 			fetch("http://localhost:8000/users").then((res) =>
 				res.json()
 			),
