@@ -7,6 +7,7 @@ import UserDeleteModal from "./modal/user.delete.modal";
 import UsersPagination from "./pagination/users.pagination";
 import OverlayTrigger from "react-bootstrap/OverlayTrigger";
 import Popover from "react-bootstrap/Popover";
+import { useQuery } from "@tanstack/react-query";
 
 function UsersTable() {
 	const [isOpenCreateModal, setIsOpenCreateModal] = useState<boolean>(false);
@@ -15,24 +16,6 @@ function UsersTable() {
 	const [dataUser, setDataUser] = useState({});
 
 	const [isOpenDeleteModal, setIsOpenDeleteModal] = useState<boolean>(false);
-
-	const users = [
-		{
-			id: 1,
-			name: "John Doe",
-			email: "johndoe@gmail.com",
-		},
-		{
-			id: 2,
-			name: "Jane Smith",
-			email: "janesmith@gmail.com",
-		},
-		{
-			id: 3,
-			name: "Alice Johnson",
-			email: "alice.231@hotmail.com",
-		},
-	];
 
 	const handleEditUser = (user: any) => {
 		setDataUser(user);
@@ -58,6 +41,22 @@ function UsersTable() {
 			</Popover>
 		);
 	});
+
+	const {
+		isPending,
+		error,
+		data: users,
+	} = useQuery({
+		queryKey: ["repoData"],
+		queryFn: () =>
+			fetch("http://localhost:8000/users").then((res) =>
+				res.json()
+			),
+	});
+
+	if (isPending) return "Loading...";
+
+	if (error) return "An error has occurred: " + error.message;
 
 	return (
 		<>
