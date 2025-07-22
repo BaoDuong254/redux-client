@@ -21,11 +21,11 @@ const UserCreateModal = (props: any) => {
 		if (isCreateSuccess) {
 			setIsOpenCreateModal(false);
 			setEmail("");
-            setName("");
-            toast("User created successfully!");
-            dispatch(resetCreate());
+			setName("");
+			toast("User created successfully!");
+			dispatch(resetCreate());
 		}
-	}, [isCreateSuccess, setIsOpenCreateModal]);
+	}, [isCreateSuccess, setIsOpenCreateModal, dispatch]);
 
 	const handleSubmit = () => {
 		if (!email) {
