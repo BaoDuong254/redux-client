@@ -13,8 +13,8 @@ function TabsContent() {
 				<Tab eventKey="user" title="Users">
 					<UsersTable />
 				</Tab>
-				<Tab eventKey="blog" title="Profile">
-					Tab content for Profile
+				<Tab eventKey="blog" title="Blogs">
+					Tab content for Blogs
 				</Tab>
 			</Tabs>
 		</Container>
