@@ -41,13 +41,37 @@ export const createNewUser = createAsyncThunk(
 	}
 );
 
+export const updateAUser = createAsyncThunk(
+	"users/updateUser",
+	async (payload: any, thunkAPI) => {
+		const res = await fetch(`http://localhost:8000/users/${payload.id}`, {
+			method: "PUT",
+			body: JSON.stringify({
+				email: payload.email,
+				name: payload.name,
+			}),
+			headers: {
+				"Content-Type": " application/json",
+			},
+		});
+		const data = await res.json();
+		if (data && data.id) {
+			//create succeed
+			thunkAPI.dispatch(fetchListUsers());
+		}
+		return data;
+	}
+);
+
 // Define the initial state using that type
 const initialState: {
 	listUsers: IUser[];
 	isCreateSuccess: boolean;
+	isUpdateSuccess: boolean;
 } = {
 	listUsers: [],
 	isCreateSuccess: false,
+	isUpdateSuccess: false,
 };
 
 export const userSlice = createSlice({
@@ -57,6 +81,9 @@ export const userSlice = createSlice({
 	reducers: {
 		resetCreate: (state) => {
 			state.isCreateSuccess = false;
+		},
+		resetUpdate: (state) => {
+			state.isUpdateSuccess = false;
 		},
 	},
 	extraReducers: (builder) => {
@@ -68,9 +95,12 @@ export const userSlice = createSlice({
 		builder.addCase(createNewUser.fulfilled, (state, action) => {
 			state.isCreateSuccess = true;
 		});
+		builder.addCase(updateAUser.fulfilled, (state, action) => {
+			state.isUpdateSuccess = true;
+		});
 	},
 });
 
-export const { resetCreate } = userSlice.actions;
+export const { resetCreate, resetUpdate } = userSlice.actions;
 
 export default userSlice.reducer;
