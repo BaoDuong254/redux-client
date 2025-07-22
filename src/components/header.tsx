@@ -33,10 +33,10 @@ function Header() {
 								<Navbar.Text>Dark Mode</Navbar.Text>
 							)
 						}
-						value={mode}
-						onChange={() =>
+						defaultChecked={mode === "light" ? false : true}
+						onChange={(e) =>
 							dispatch(
-								changeMode(mode === "light" ? "dark" : "light")
+								changeMode(e.target.checked ? "dark" : "light")
 							)
 						}
 					/>
