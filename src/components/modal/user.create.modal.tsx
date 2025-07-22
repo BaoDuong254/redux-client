@@ -2,30 +2,13 @@ import Button from "react-bootstrap/Button";
 import Modal from "react-bootstrap/Modal";
 import FloatingLabel from "react-bootstrap/FloatingLabel";
 import Form from "react-bootstrap/Form";
-import { useEffect, useState } from "react";
-import { useAppDispatch, useAppSelector } from "../../redux/hooks";
-import { createNewUser, resetCreate } from "../../redux/user/user.slice";
-import { toast } from "react-toastify";
+import { useState } from "react";
 
 const UserCreateModal = (props: any) => {
 	const { isOpenCreateModal, setIsOpenCreateModal } = props;
 
 	const [email, setEmail] = useState<string>("");
 	const [name, setName] = useState<string>("");
-	const dispatch = useAppDispatch();
-
-	const isCreateSuccess = useAppSelector(
-		(state) => state.user.isCreateSuccess
-	);
-	useEffect(() => {
-		if (isCreateSuccess) {
-			setIsOpenCreateModal(false);
-			setEmail("");
-			setName("");
-			toast("User created successfully!");
-			dispatch(resetCreate());
-		}
-	}, [isCreateSuccess, setIsOpenCreateModal, dispatch]);
 
 	const handleSubmit = () => {
 		if (!email) {
@@ -36,8 +19,8 @@ const UserCreateModal = (props: any) => {
 			alert("name empty");
 			return;
 		}
-		console.log(">>> check create: ", { email, name });
-		dispatch(createNewUser({ email, name }));
+		//call api => call redux
+		console.log({ email, name }); //payload
 	};
 
 	return (

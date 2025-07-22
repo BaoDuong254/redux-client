@@ -1,14 +1,10 @@
 import Container from "react-bootstrap/Container";
 import Navbar from "react-bootstrap/Navbar";
 import Form from "react-bootstrap/Form";
-import { useAppDispatch, useAppSelector } from "../redux/hooks";
-import { changeMode } from "../redux/app/app.slice";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 function Header() {
-	const users = useAppSelector((state) => state.user.listUsers);
-	const mode = useAppSelector((state) => state.app.mode);
-	const dispatch = useAppDispatch();
+	const [mode, setMode] = useState("light");
 
 	useEffect(() => {
 		const body = document.querySelector("body");
@@ -18,25 +14,23 @@ function Header() {
 	return (
 		<Navbar className="bg-body-tertiary" data-bs-theme={mode}>
 			<Container>
-				<Navbar.Brand href="#home">
-					React Redux {users.length} Users
-				</Navbar.Brand>
+				<Navbar.Brand href="#home">Hỏi Dân IT React Query</Navbar.Brand>
 				<Navbar.Toggle />
 				<Navbar.Collapse className="justify-content-end">
 					<Form.Check
+						defaultChecked={mode === "light" ? false : true}
+						onChange={(e) => {
+							setMode(
+								e.target.checked === true ? "dark" : "light"
+							);
+						}}
 						type="switch"
 						id="custom-switch"
 						label={
 							mode === "light" ? (
-								<Navbar.Text>Light Mode</Navbar.Text>
+								<Navbar.Text>Light mode</Navbar.Text>
 							) : (
-								<Navbar.Text>Dark Mode</Navbar.Text>
-							)
-						}
-						defaultChecked={mode === "light" ? false : true}
-						onChange={(e) =>
-							dispatch(
-								changeMode(e.target.checked ? "dark" : "light")
+								<Navbar.Text>Dark mode</Navbar.Text>
 							)
 						}
 					/>

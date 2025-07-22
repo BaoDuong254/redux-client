@@ -3,17 +3,9 @@ import Modal from "react-bootstrap/Modal";
 import FloatingLabel from "react-bootstrap/FloatingLabel";
 import Form from "react-bootstrap/Form";
 import { useState, useEffect } from "react";
-import { useAppDispatch, useAppSelector } from "../../redux/hooks";
-import { toast } from "react-toastify";
-import { resetUpdate, updateAUser } from "../../redux/user/user.slice";
 
 const UserEditModal = (props: any) => {
 	const { isOpenUpdateModal, setIsOpenUpdateModal, dataUser } = props;
-	const dispatch = useAppDispatch();
-	const isUpdateSuccess = useAppSelector(
-		(state) => state.user.isUpdateSuccess
-	);
-
 	const [id, setId] = useState();
 
 	const [email, setEmail] = useState<string>("");
@@ -27,17 +19,6 @@ const UserEditModal = (props: any) => {
 		}
 	}, [dataUser]);
 
-	useEffect(() => {
-		if (isUpdateSuccess === true) {
-			setIsOpenUpdateModal(false);
-			setEmail("");
-			setName("");
-			toast("🦄 Wow so easy! Update succeed");
-			//reset redux
-			dispatch(resetUpdate());
-		}
-	}, [isUpdateSuccess, setIsOpenUpdateModal, dispatch]);
-
 	const handleSubmit = () => {
 		if (!email) {
 			alert("email empty");
@@ -47,8 +28,7 @@ const UserEditModal = (props: any) => {
 			alert("name empty");
 			return;
 		}
-        console.log(">>> check update: ", { email, name, id });
-        dispatch(updateAUser({ email, name, id }));
+		console.log({ email, name, id });
 	};
 
 	return (

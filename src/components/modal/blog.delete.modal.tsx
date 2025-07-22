@@ -1,29 +1,11 @@
 import Button from "react-bootstrap/Button";
 import Modal from "react-bootstrap/Modal";
-import { useEffect } from "react";
-import { useAppDispatch, useAppSelector } from "../../redux/hooks";
-import { toast } from "react-toastify";
-import { deleteABlog, resetDelete } from "../../redux/blog/blog.slice";
 
 const BlogDeleteModal = (props: any) => {
 	const { dataBlog, isOpenDeleteModal, setIsOpenDeleteModal } = props;
-	const dispatch = useAppDispatch();
-	const isDeleteSuccess = useAppSelector(
-		(state) => state.blog.isDeleteSuccess
-	);
-
-	useEffect(() => {
-		if (isDeleteSuccess === true) {
-			setIsOpenDeleteModal(false);
-
-			toast("🦄 Wow so easy! Delete succeed");
-			//reset redux
-			dispatch(resetDelete());
-		}
-	}, [isDeleteSuccess, setIsOpenDeleteModal, dispatch]);
 
 	const handleSubmit = () => {
-		dispatch(deleteABlog({ id: dataBlog?.id }));
+		console.log({ id: dataBlog?.id });
 	};
 
 	return (

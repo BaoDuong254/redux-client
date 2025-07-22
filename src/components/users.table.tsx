@@ -1,18 +1,14 @@
 import Table from "react-bootstrap/Table";
-import { useState, useEffect } from "react";
-import { useAppDispatch, useAppSelector } from "../redux/hooks";
-import { fetchListUsers } from "../redux/user/user.slice";
+import { useState, forwardRef } from "react";
 import Button from "react-bootstrap/Button";
 import UserCreateModal from "./modal/user.create.modal";
 import UserEditModal from "./modal/user.edit.modal";
 import UserDeleteModal from "./modal/user.delete.modal";
-
-import { toast } from "react-toastify";
+import UsersPagination from "./pagination/users.pagination";
+import OverlayTrigger from "react-bootstrap/OverlayTrigger";
+import Popover from "react-bootstrap/Popover";
 
 function UsersTable() {
-	const dispatch = useAppDispatch();
-	const users = useAppSelector((state) => state.user.listUsers);
-
 	const [isOpenCreateModal, setIsOpenCreateModal] = useState<boolean>(false);
 
 	const [isOpenUpdateModal, setIsOpenUpdateModal] = useState<boolean>(false);
@@ -20,10 +16,23 @@ function UsersTable() {
 
 	const [isOpenDeleteModal, setIsOpenDeleteModal] = useState<boolean>(false);
 
-	useEffect(() => {
-		dispatch(fetchListUsers());
-		toast("🦄 Wow so easy!");
-	}, [dispatch]);
+	const users = [
+		{
+			id: 1,
+			name: "John Doe",
+			email: "johndoe@gmail.com",
+		},
+		{
+			id: 2,
+			name: "Jane Smith",
+			email: "janesmith@gmail.com",
+		},
+		{
+			id: 3,
+			name: "Alice Johnson",
+			email: "alice.231@hotmail.com",
+		},
+	];
 
 	const handleEditUser = (user: any) => {
 		setDataUser(user);
@@ -34,6 +43,21 @@ function UsersTable() {
 		setDataUser(user);
 		setIsOpenDeleteModal(true);
 	};
+
+	const PopoverComponent = forwardRef((props: any, ref: any) => {
+		const { id } = props;
+
+		return (
+			<Popover ref={ref} {...props}>
+				<Popover.Header as="h3">Detail User</Popover.Header>
+				<Popover.Body>
+					<div>ID = {id}</div>
+					<div>Name = ?</div>
+					<div>Email = ?</div>
+				</Popover.Body>
+			</Popover>
+		);
+	});
 
 	return (
 		<>
@@ -63,7 +87,16 @@ function UsersTable() {
 					{users?.map((user) => {
 						return (
 							<tr key={user.id}>
-								<td>{user.id}</td>
+								<OverlayTrigger
+									trigger="click"
+									placement="right"
+									rootClose
+									overlay={<PopoverComponent id={user.id} />}>
+									<td>
+										<a href="#">{user.id}</a>
+									</td>
+								</OverlayTrigger>
+
 								<td>{user.name}</td>
 								<td>{user.email}</td>
 								<td>
@@ -84,7 +117,7 @@ function UsersTable() {
 					})}
 				</tbody>
 			</Table>
-
+			<UsersPagination totalPages={0} />
 			<UserCreateModal
 				isOpenCreateModal={isOpenCreateModal}
 				setIsOpenCreateModal={setIsOpenCreateModal}

@@ -2,34 +2,14 @@ import Button from "react-bootstrap/Button";
 import Modal from "react-bootstrap/Modal";
 import FloatingLabel from "react-bootstrap/FloatingLabel";
 import Form from "react-bootstrap/Form";
-import { useState, useEffect } from "react";
-import { useAppDispatch, useAppSelector } from "../../redux/hooks";
-import { createNewBlog, resetCreate } from "../../redux/blog/blog.slice";
-import { toast } from "react-toastify";
+import { useState } from "react";
 
 const BlogCreateModal = (props: any) => {
 	const { isOpenCreateModal, setIsOpenCreateModal } = props;
-	const dispatch = useAppDispatch();
 
 	const [title, setTitle] = useState<string>("");
 	const [author, setAuthor] = useState<string>("");
 	const [content, setContent] = useState<string>("");
-
-	const isCreateSuccess = useAppSelector(
-		(state) => state.blog.isCreateSuccess
-	);
-
-	useEffect(() => {
-		if (isCreateSuccess === true) {
-			setIsOpenCreateModal(false);
-			setTitle("");
-			setAuthor("");
-			setContent("");
-			toast("🦄 Wow so easy! Create succeed");
-			//reset redux
-			dispatch(resetCreate());
-		}
-	}, [isCreateSuccess, setIsOpenCreateModal, dispatch]);
 
 	const handleSubmit = () => {
 		if (!title) {
@@ -45,7 +25,7 @@ const BlogCreateModal = (props: any) => {
 			return;
 		}
 		//call api => call redux
-		dispatch(createNewBlog({ title, author, content })); //payload
+		console.log({ title, author, content }); //payload
 	};
 
 	return (

@@ -3,17 +3,10 @@ import Modal from "react-bootstrap/Modal";
 import FloatingLabel from "react-bootstrap/FloatingLabel";
 import Form from "react-bootstrap/Form";
 import { useState, useEffect } from "react";
-import { useAppDispatch, useAppSelector } from "../../redux/hooks";
-import { updateABlog, resetUpdate } from "../../redux/blog/blog.slice";
-import { toast } from "react-toastify";
 
 const BlogEditModal = (props: any) => {
 	const { isOpenUpdateModal, setIsOpenUpdateModal, dataBlog } = props;
-	const dispatch = useAppDispatch();
-	const isUpdateSuccess = useAppSelector(
-		(state) => state.blog.isUpdateSuccess
-	);
-	const [id, setId] = useState<number>(0);
+	const [id, setId] = useState();
 
 	const [title, setTitle] = useState<string>("");
 	const [author, setAuthor] = useState<string>("");
@@ -28,18 +21,6 @@ const BlogEditModal = (props: any) => {
 		}
 	}, [dataBlog]);
 
-	useEffect(() => {
-		if (isUpdateSuccess === true) {
-			setIsOpenUpdateModal(false);
-			setTitle("");
-			setAuthor("");
-			setContent("");
-			toast("🦄 Wow so easy! Update succeed");
-			//reset redux
-			dispatch(resetUpdate());
-		}
-	}, [isUpdateSuccess, setIsOpenUpdateModal, dispatch]);
-
 	const handleSubmit = () => {
 		if (!title) {
 			alert("title empty");
@@ -53,11 +34,7 @@ const BlogEditModal = (props: any) => {
 			alert("content empty");
 			return;
 		}
-		if (typeof id === "number" && id > 0) {
-			dispatch(updateABlog({ title, author, content, id }));
-		} else {
-			alert("Invalid blog id");
-		}
+		console.log({ title, author, content, id });
 	};
 
 	return (
