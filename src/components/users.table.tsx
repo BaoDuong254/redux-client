@@ -7,7 +7,7 @@ import UserDeleteModal from "./modal/user.delete.modal";
 import UsersPagination from "./pagination/users.pagination";
 import OverlayTrigger from "react-bootstrap/OverlayTrigger";
 import Popover from "react-bootstrap/Popover";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, keepPreviousData } from "@tanstack/react-query";
 
 interface IUser {
 	id: number;
@@ -21,6 +21,9 @@ function UsersTable() {
 	const [dataUser, setDataUser] = useState({});
 
 	const [isOpenDeleteModal, setIsOpenDeleteModal] = useState<boolean>(false);
+	const [currentPage, setCurrentPage] = useState<number>(1);
+	const [totalPages, setTotalPages] = useState<number>(1);
+	const PAGE_SIZE = 2;
 
 	const handleEditUser = (user: any) => {
 		setDataUser(user);
@@ -46,24 +49,22 @@ function UsersTable() {
 		const getBody = () => {
 			if (isPending) return "Loading detail...";
 
-            if (error) return "An error has occurred: " + error.message;
-            
-            if (data) {
-                return (
-                    <>
-                        <div>ID = {data.id}</div>
-                        <div>Name = {data.name}</div>
-                        <div>Email = {data.email}</div>
-                    </>
-                )
-            }
+			if (error) return "An error has occurred: " + error.message;
+
+			if (data) {
+				return (
+					<>
+						<div>ID = {data.id}</div>
+						<div>Name = {data.name}</div>
+						<div>Email = {data.email}</div>
+					</>
+				);
+			}
 		};
 		return (
 			<Popover ref={ref} {...props}>
 				<Popover.Header as="h3">Detail User</Popover.Header>
-                <Popover.Body>
-                    {getBody()}
-				</Popover.Body>
+				<Popover.Body>{getBody()}</Popover.Body>
 			</Popover>
 		);
 	});
@@ -73,9 +74,19 @@ function UsersTable() {
 		error,
 		data: users,
 	} = useQuery({
-		queryKey: ["fetchUsers"],
+		queryKey: ["fetchUsers", currentPage],
 		queryFn: (): Promise<IUser[]> =>
-			fetch("http://localhost:8000/users").then((res) => res.json()),
+			fetch(
+				`http://localhost:8000/users?_page=${currentPage}&_limit=${PAGE_SIZE}`
+			).then((res) => {
+				const totalItems = +(res.headers.get("X-Total-Count") ?? 0);
+				const pageSize = PAGE_SIZE;
+				const totalPages =
+					totalItems == 0 ? 0 : (totalItems - 1) / pageSize + 1;
+				setTotalPages(totalPages);
+				return res.json();
+            }),
+        placeholderData: keepPreviousData,
 	});
 
 	if (isPending) return "Loading...";
@@ -140,7 +151,11 @@ function UsersTable() {
 					})}
 				</tbody>
 			</Table>
-			<UsersPagination totalPages={0} />
+			<UsersPagination
+				totalPages={totalPages}
+				currentPage={currentPage}
+				setCurrentPage={setCurrentPage}
+			/>
 			<UserCreateModal
 				isOpenCreateModal={isOpenCreateModal}
 				setIsOpenCreateModal={setIsOpenCreateModal}
