@@ -1,24 +1,15 @@
 import { delay, put, takeEvery } from "redux-saga/effects";
+import { decreaseSagaFinish, increaseSagaFinish } from "../redux/counter/counter.slide";
 
 function* handleIncrease(action) {
 	console.log("Saga is handling an action", action);
 	// yield delay(2000); // Simulate a delay for the saga
-	yield put({
-		type: "counter/increaseSagaFinish",
-		payload: {
-			value: 2,
-		},
-	});
+	yield put(increaseSagaFinish({ value: 2 }));
 }
 function* handleDecrease(action) {
     console.log("Saga is handling a decrease action", action);
     // yield delay(2000); // Simulate a delay for the saga
-    yield put({
-        type: "counter/decreaseSagaFinish",
-        payload: {
-            value: 2,
-        },
-    });
+    yield put(decreaseSagaFinish({ value: 2 }));
 }
 
 function* CounterSaga() {
