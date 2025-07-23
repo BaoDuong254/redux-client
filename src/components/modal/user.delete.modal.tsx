@@ -1,28 +1,11 @@
-import { useEffect } from 'react';
 import Button from 'react-bootstrap/Button';
 import Modal from 'react-bootstrap/Modal';
-import { useAppDispatch, useAppSelector } from '../../redux/hooks';
-import { toast } from 'react-toastify';
-import { deleteAUser, resetDelete } from '../../redux/user/user.slice';
 
 const UserDeleteModal = (props: any) => {
     const { dataUser, isOpenDeleteModal, setIsOpenDeleteModal } = props;
 
-    const dispatch = useAppDispatch();
-    const isDeleteSuccess = useAppSelector(state => state.user.isDeleteSuccess);
-
-    useEffect(() => {
-        if (isDeleteSuccess === true) {
-            setIsOpenDeleteModal(false);
-
-            toast('🦄 Wow so easy! Delete succeed');
-            //reset redux
-            dispatch(resetDelete())
-        }
-    }, [isDeleteSuccess, setIsOpenDeleteModal, dispatch]);
-
     const handleSubmit = () => {
-        dispatch(deleteAUser({ id: dataUser?.id }))
+        console.log({ id: dataUser?.id });
     }
 
     return (

@@ -1,13 +1,13 @@
-import Header from "./components/header";
-import TabsContent from "./components/tabs.content";
+import { Outlet } from 'react-router-dom';
+import Header from './components/header';
 
 function App() {
-	return (
-		<>
-			<Header />
-			<TabsContent />
-		</>
-	);
+  return (
+    <>
+      <Header />
+      <Outlet />
+    </>
+  )
 }
 
-export default App;
+export default App
