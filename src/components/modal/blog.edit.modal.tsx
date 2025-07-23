@@ -3,6 +3,16 @@ import Modal from "react-bootstrap/Modal";
 import FloatingLabel from "react-bootstrap/FloatingLabel";
 import Form from "react-bootstrap/Form";
 import { useState, useEffect } from "react";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { toast } from "react-toastify";
+import Spinner from "react-bootstrap/Spinner";
+
+interface IBlog {
+	id: number;
+	title: string;
+	author: string;
+	content: string;
+}
 
 const BlogEditModal = (props: any) => {
 	const { isOpenUpdateModal, setIsOpenUpdateModal, dataBlog } = props;
@@ -11,6 +21,35 @@ const BlogEditModal = (props: any) => {
 	const [title, setTitle] = useState<string>("");
 	const [author, setAuthor] = useState<string>("");
 	const [content, setContent] = useState<string>("");
+
+	const queryClient = useQueryClient();
+	const mutation = useMutation({
+		mutationFn: async (payload: IBlog) => {
+			const res = await fetch(
+				`http://localhost:8000/blogs/${payload.id}`,
+				{
+					method: "PUT",
+					body: JSON.stringify({
+						title: payload.title,
+						author: payload.author,
+						content: payload.content,
+					}),
+					headers: {
+						"Content-Type": " application/json",
+					},
+				}
+			);
+			return res.json();
+		},
+        onSuccess: () => {
+            toast.success("Blog updated successfully!");
+			setIsOpenUpdateModal(false);
+			setTitle("");
+			setAuthor("");
+			setContent("");
+			queryClient.invalidateQueries({ queryKey: ["fetchBlog"] });
+		},
+	});
 
 	useEffect(() => {
 		if (dataBlog?.id) {
@@ -34,7 +73,7 @@ const BlogEditModal = (props: any) => {
 			alert("content empty");
 			return;
 		}
-		console.log({ title, author, content, id });
+		if (id) mutation.mutate({ title, author, content, id });
 	};
 
 	return (
@@ -72,13 +111,30 @@ const BlogEditModal = (props: any) => {
 					</FloatingLabel>
 				</Modal.Body>
 				<Modal.Footer>
-					<Button
-						variant="warning"
-						onClick={() => setIsOpenUpdateModal(false)}
-						className="mr-2">
-						Cancel
-					</Button>
-					<Button onClick={() => handleSubmit()}>Confirm</Button>
+					{!mutation.isPending ? (
+						<>
+							<Button
+								variant="warning"
+								onClick={() => setIsOpenUpdateModal(false)}
+								className="mr-2">
+								Cancel
+							</Button>
+							<Button onClick={() => handleSubmit()}>
+								Confirm
+							</Button>
+						</>
+					) : (
+						<Button variant="primary" disabled>
+							<Spinner
+								as="span"
+								animation="border"
+								size="sm"
+								role="status"
+								aria-hidden="true"
+							/>
+							<></> Updating...
+						</Button>
+					)}
 				</Modal.Footer>
 			</Modal>
 		</>
