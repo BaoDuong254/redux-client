@@ -6,6 +6,8 @@ export interface UserState {
 	isError: boolean;
 	data: IUser[]; // Adjust type as necessary
 	errors: string[];
+    isCreating: boolean;
+    isCreateSuccess: boolean;
 }
 
 const initialState: UserState = {
@@ -13,11 +15,19 @@ const initialState: UserState = {
 	isError: false,
 	data: [],
 	errors: [],
+    isCreating: false,
+    isCreateSuccess: false,
 };
 
 export const fetchUserPending = createAction("fetchUserPending");
 export const fetchUserSuccess = createAction<IUser[]>("fetchUserSuccess");
 export const fetchUserFailed = createAction("fetchUserFailed");
+
+export const createUserPending = createAction<{ email: string; name: string }>(
+	"createUserPending"
+);
+export const createUserSuccess = createAction("createUserSuccess");
+export const createUserFailed = createAction("createUserFailed");
 
 export const userSlice = createSlice({
 	name: "user",
@@ -37,13 +47,18 @@ export const userSlice = createSlice({
 				state.data = action.payload;
 				state.isError = false;
 			})
-			.addCase(
-				fetchUserFailed,
-				(state, action) => {
-					state.isPending = false;
-					state.isError = true;
-				}
-			);
+			.addCase(fetchUserFailed, (state, action) => {
+				state.isPending = false;
+				state.isError = true;
+			})
+			.addCase(createUserPending, (state, action) => {
+                state.isCreating = true;
+                state.isCreateSuccess = false;
+			})
+			.addCase(createUserSuccess, (state) => {
+                state.isCreating = false;
+                state.isCreateSuccess = true;
+			});
 	},
 });
 
