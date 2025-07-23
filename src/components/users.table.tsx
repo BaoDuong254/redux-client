@@ -8,6 +8,7 @@ import UsersPagination from "./pagination/users.pagination";
 import OverlayTrigger from "react-bootstrap/OverlayTrigger";
 import Popover from "react-bootstrap/Popover";
 import { useQuery, keepPreviousData } from "@tanstack/react-query";
+import { calculatePagesCount } from "../helper";
 
 interface IUser {
 	id: number;
@@ -80,10 +81,7 @@ function UsersTable() {
 				`http://localhost:8000/users?_page=${currentPage}&_limit=${PAGE_SIZE}`
 			).then((res) => {
 				const totalItems = +(res.headers.get("X-Total-Count") ?? 0);
-				const pageSize = PAGE_SIZE;
-				const totalPages =
-					totalItems == 0 ? 0 : (totalItems - 1) / pageSize + 1;
-				setTotalPages(totalPages);
+				setTotalPages(calculatePagesCount(PAGE_SIZE, totalItems));
 				return res.json();
             }),
         placeholderData: keepPreviousData,
