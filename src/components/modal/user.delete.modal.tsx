@@ -3,6 +3,7 @@ import { Spinner } from "react-bootstrap";
 import Button from "react-bootstrap/Button";
 import Modal from "react-bootstrap/Modal";
 import { toast } from "react-toastify";
+import { QUERY_KEY } from "../../config/key";
 
 interface IUser {
     id: string;
@@ -27,7 +28,7 @@ const UserDeleteModal = (props: any) => {
         onSuccess: () => {
             toast.success("User deleted successfully");
             setIsOpenDeleteModal(false);
-            queryClient.invalidateQueries({ queryKey: ['fetchUser'] })
+            queryClient.invalidateQueries({ queryKey: QUERY_KEY.getAllUsers() });
         },
     })
 

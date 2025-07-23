@@ -7,8 +7,8 @@ import UserDeleteModal from "./modal/user.delete.modal";
 import UsersPagination from "./pagination/users.pagination";
 import OverlayTrigger from "react-bootstrap/OverlayTrigger";
 import Popover from "react-bootstrap/Popover";
-import { useQuery, keepPreviousData } from "@tanstack/react-query";
-import { calculatePagesCount } from "../helper";
+import { useQuery } from "@tanstack/react-query";
+import { useFetchUsers } from "../config/fetch";
 
 interface IUser {
 	id: number;
@@ -23,8 +23,6 @@ function UsersTable() {
 
 	const [isOpenDeleteModal, setIsOpenDeleteModal] = useState<boolean>(false);
 	const [currentPage, setCurrentPage] = useState<number>(1);
-	const [totalPages, setTotalPages] = useState<number>(1);
-	const PAGE_SIZE = 3;
 
 	const handleEditUser = (user: any) => {
 		setDataUser(user);
@@ -73,19 +71,9 @@ function UsersTable() {
 	const {
 		isPending,
 		error,
-		data: users,
-	} = useQuery({
-		queryKey: ["fetchUsers", currentPage],
-		queryFn: (): Promise<IUser[]> =>
-			fetch(
-				`http://localhost:8000/users?_page=${currentPage}&_limit=${PAGE_SIZE}`
-			).then((res) => {
-				const totalItems = +(res.headers.get("X-Total-Count") ?? 0);
-				setTotalPages(calculatePagesCount(PAGE_SIZE, totalItems));
-				return res.json();
-            }),
-        placeholderData: keepPreviousData,
-	});
+        data: users,
+        totalPages
+	} = useFetchUsers(currentPage);
 
 	if (isPending) return "Loading...";
 

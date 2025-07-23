@@ -6,6 +6,7 @@ import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "react-toastify";
 import { Spinner } from "react-bootstrap";
+import { QUERY_KEY } from "../../config/key";
 
 interface IUser {
 	email: string;
@@ -37,7 +38,7 @@ const UserCreateModal = (props: any) => {
 			setIsOpenCreateModal(false);
 			setEmail("");
             setName("");
-            queryClient.invalidateQueries({ queryKey: ["fetchUsers"] });
+            queryClient.invalidateQueries({ queryKey: QUERY_KEY.getAllUsers() });
 		},
 	});
 
