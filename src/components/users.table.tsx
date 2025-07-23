@@ -24,7 +24,7 @@ function UsersTable() {
 	const [isOpenDeleteModal, setIsOpenDeleteModal] = useState<boolean>(false);
 	const [currentPage, setCurrentPage] = useState<number>(1);
 	const [totalPages, setTotalPages] = useState<number>(1);
-	const PAGE_SIZE = 2;
+	const PAGE_SIZE = 3;
 
 	const handleEditUser = (user: any) => {
 		setDataUser(user);
