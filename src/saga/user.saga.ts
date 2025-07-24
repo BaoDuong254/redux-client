@@ -6,6 +6,9 @@ import {
 	fetchUserFailed,
 	fetchUserPending,
 	fetchUserSuccess,
+	updateUserFailed,
+	updateUserPending,
+	updateUserSuccess,
 } from "../redux/user/user.slice";
 import type { IUser } from "../types/backend";
 import type { PayloadAction } from "@reduxjs/toolkit";
@@ -29,6 +32,21 @@ const createUser = async (email: string, name: string) => {
 	return res.json();
 };
 
+const updateUser = async (id: number, email: string, name: string) => {
+    const res = await fetch(`http://localhost:8000/users/${id}`, {
+        method: "PUT",
+        body: JSON.stringify({
+            email: email,
+            name: name,
+        }),
+        headers: {
+            "Content-Type": " application/json"
+        }
+    });
+    return res.json()
+}
+
+
 function* handleFetchUser() {
 	try {
 		const users: IUser[] = yield call(fetchUsers);
@@ -43,16 +61,29 @@ function* handleCreateUser(
 ) {
 	try {
 		yield call(createUser, action.payload.email, action.payload.name);
-        yield put(createUserSuccess());
-        yield put(fetchUserPending());
+		yield put(createUserSuccess());
+		yield put(fetchUserPending());
 	} catch (error) {
 		yield put(createUserFailed());
 	}
 }
 
+function* handleUpdateUser(action: PayloadAction<{ id: number; email: string; name: string }>) {
+    try {
+        yield call(updateUser, action.payload.id, action.payload.email, action.payload.name);
+        yield put(updateUserSuccess());
+        yield put(fetchUserPending())
+
+    } catch (error) {
+        yield put(updateUserFailed())
+    }
+}
+
+
 function* UserSaga() {
 	yield takeEvery(fetchUserPending, handleFetchUser);
-	yield takeEvery(createUserPending, handleCreateUser);
+    yield takeEvery(createUserPending, handleCreateUser);
+    yield takeEvery(updateUserPending, handleUpdateUser);
 }
 
 export default UserSaga;

@@ -1,4 +1,4 @@
-import { createSlice, PayloadAction, createAction } from "@reduxjs/toolkit";
+import { createSlice, createAction } from "@reduxjs/toolkit";
 import type { IUser } from "../../types/backend";
 
 export interface UserState {
@@ -6,8 +6,10 @@ export interface UserState {
 	isError: boolean;
 	data: IUser[]; // Adjust type as necessary
 	errors: string[];
-    isCreating: boolean;
-    isCreateSuccess: boolean;
+	isCreating: boolean;
+	isCreateSuccess: boolean;
+	isUpdating: boolean;
+	isUpdateSuccess: boolean;
 }
 
 const initialState: UserState = {
@@ -15,8 +17,10 @@ const initialState: UserState = {
 	isError: false,
 	data: [],
 	errors: [],
-    isCreating: false,
-    isCreateSuccess: false,
+	isCreating: false,
+	isCreateSuccess: false,
+	isUpdating: false,
+	isUpdateSuccess: false,
 };
 
 export const fetchUserPending = createAction("fetchUserPending");
@@ -28,6 +32,14 @@ export const createUserPending = createAction<{ email: string; name: string }>(
 );
 export const createUserSuccess = createAction("createUserSuccess");
 export const createUserFailed = createAction("createUserFailed");
+
+export const updateUserPending = createAction<{
+	id: number;
+	email: string;
+	name: string;
+}>("updateUserPending");
+export const updateUserSuccess = createAction("updateUserSuccess");
+export const updateUserFailed = createAction("updateUserFailed");
 
 export const userSlice = createSlice({
 	name: "user",
@@ -47,17 +59,25 @@ export const userSlice = createSlice({
 				state.data = action.payload;
 				state.isError = false;
 			})
-			.addCase(fetchUserFailed, (state, action) => {
+			.addCase(fetchUserFailed, (state) => {
 				state.isPending = false;
 				state.isError = true;
 			})
-			.addCase(createUserPending, (state, action) => {
-                state.isCreating = true;
-                state.isCreateSuccess = false;
+			.addCase(createUserPending, (state) => {
+				state.isCreating = true;
+				state.isCreateSuccess = false;
 			})
 			.addCase(createUserSuccess, (state) => {
-                state.isCreating = false;
-                state.isCreateSuccess = true;
+				state.isCreating = false;
+				state.isCreateSuccess = true;
+			})
+			.addCase(updateUserPending, (state) => {
+				state.isUpdating = true;
+				state.isUpdateSuccess = false;
+			})
+			.addCase(updateUserSuccess, (state) => {
+				state.isUpdating = false;
+				state.isUpdateSuccess = true;
 			});
 	},
 });
