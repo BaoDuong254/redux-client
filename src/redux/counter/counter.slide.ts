@@ -1,4 +1,5 @@
-import { createSlice, PayloadAction, createAction } from "@reduxjs/toolkit";
+import { createSlice, createAction } from "@reduxjs/toolkit";
+import type { PayloadAction } from "@reduxjs/toolkit";
 
 export interface CounterState {
 	value: number;
@@ -37,10 +38,10 @@ export const counterSlice = createSlice({
 		incrementByAmount: (state, action: PayloadAction<number>) => {
 			state.value += action.payload;
 		},
-		increaseSagaStart: (state, action) => {
+		increaseSagaStart: (state) => {
 			state.status = "loading";
 		},
-		decreaseSagaStart: (state, action) => {
+		decreaseSagaStart: (state) => {
 			state.status = "loading";
 		},
 	},
