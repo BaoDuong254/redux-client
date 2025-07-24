@@ -10,6 +10,8 @@ export interface UserState {
 	isCreateSuccess: boolean;
 	isUpdating: boolean;
 	isUpdateSuccess: boolean;
+	isDeleting: boolean;
+	isDeleteSuccess: boolean;
 }
 
 const initialState: UserState = {
@@ -21,6 +23,8 @@ const initialState: UserState = {
 	isCreateSuccess: false,
 	isUpdating: false,
 	isUpdateSuccess: false,
+	isDeleting: false,
+	isDeleteSuccess: false,
 };
 
 export const fetchUserPending = createAction("fetchUserPending");
@@ -40,6 +44,12 @@ export const updateUserPending = createAction<{
 }>("updateUserPending");
 export const updateUserSuccess = createAction("updateUserSuccess");
 export const updateUserFailed = createAction("updateUserFailed");
+
+export const deleteUserPending = createAction<{ id: number }>(
+	"deleteUserPending"
+);
+export const deleteUserSuccess = createAction("deleteUserSuccess");
+export const deleteUserFailed = createAction("deleteUserFailed");
 
 export const userSlice = createSlice({
 	name: "user",
@@ -78,6 +88,14 @@ export const userSlice = createSlice({
 			.addCase(updateUserSuccess, (state) => {
 				state.isUpdating = false;
 				state.isUpdateSuccess = true;
+			})
+			.addCase(deleteUserPending, (state) => {
+				state.isDeleting = true;
+				state.isDeleteSuccess = false;
+			})
+			.addCase(deleteUserSuccess, (state) => {
+				state.isDeleting = false;
+				state.isDeleteSuccess = true;
 			});
 	},
 });
