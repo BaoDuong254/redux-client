@@ -1,8 +1,10 @@
-import { configureStore, ThunkAction, Action } from "@reduxjs/toolkit";
+import { configureStore } from "@reduxjs/toolkit";
+import type { Action, ThunkAction } from "@reduxjs/toolkit";
 import counterReducer from "./counter/counter.slide";
 import createSagaMiddleware from "redux-saga";
 import RootSaga from "../saga/root.saga";
 import userReducer from "./user/user.slice";
+import blogReducer from "./blog/blog.slice";
 
 // Create the saga middleware
 const sagaMiddleware = createSagaMiddleware();
@@ -10,7 +12,8 @@ const sagaMiddleware = createSagaMiddleware();
 export const store = configureStore({
 	reducer: {
 		counter: counterReducer,
-		user: userReducer,
+        user: userReducer,
+        blog: blogReducer,
 	},
 	middleware: (getDefaultMiddleware) =>
 		getDefaultMiddleware().concat(sagaMiddleware),
